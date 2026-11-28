@@ -1,0 +1,25 @@
+{
+  "name": "rebuild-ai",
+  "version": "1.0.0",
+  "description": "AI-Powered Disaster Damage Assessment & Recovery Planning System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "disaster-management",
+    "gemini-ai",
+    "hackathon",
+    "ai-decision-support"
+  ],
+  "author": "ReBuild AI Team",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

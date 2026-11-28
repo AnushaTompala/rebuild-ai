@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReBuild AI - AI-Powered Disaster Damage Assessment & Recovery System</title>
+  <meta name="description" content="AI-Powered Disaster Decision Support Platform for Citizens and Emergency Authorities using Google Gemini Multimodal AI.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Application Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ====================================================================
+         TOP NAVIGATION BAR
+         ==================================================================== -->
+    <header class="navbar">
+      <div class="nav-wrapper">
+        <a href="#landing" class="brand-logo">
+          <div class="brand-icon">
+            <i class="fa-solid fa-shield-cat"></i>
+          </div>
+          <div class="brand-title">
+            ReBuild <span>AI</span>
+          </div>
+          <span class="brand-tag">Hackathon Edition</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="#landing" class="nav-link active"><i class="fa-solid fa-house"></i> Home</a></li>
+          <li><a href="#report" class="nav-link"><i class="fa-solid fa-camera"></i> Report Damage</a></li>
+          <li><a href="#dashboard" class="nav-link"><i class="fa-solid fa-table-cells-large"></i> Dashboard</a></li>
+          <li><a href="#analytics" class="nav-link"><i class="fa-solid fa-chart-line"></i> Analytics</a></li>
+          <li><a href="#about" class="nav-link"><i class="fa-solid fa-circle-info"></i> About</a></li>
+          <li><a href="#contact" class="nav-link"><i class="fa-solid fa-phone"></i> Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="btnSOSAlert" class="btn btn-danger btn-sm">
+            <i class="fa-solid fa-triangle-exclamation"></i> SOS Alert
+          </button>
+
+          <button id="btnThemeToggle" class="btn btn-secondary btn-sm" title="Toggle Light/Dark Theme">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+
+          <a href="#login" class="user-badge" id="navUserBadge" title="Click to Switch User Role">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Disaster Officer</span>
+          </a>
+
+          <a href="#settings" class="nav-link" title="System Settings & Gemini API Key" style="padding: 0.5rem;">
+            <i class="fa-solid fa-gear" style="font-size: 1.1rem;"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         MAIN SPA VIEWS CONTAINER
+         ==================================================================== -->
+    <main class="main-content">
+
+      <!-- ------------------------------------------------------------------
+           PAGE 1: LANDING PAGE (#landing)
+           ------------------------------------------------------------------ -->
+      <section id="view-landing" class="page-view active">
+        <div class="hero-section">
+          <div class="hero-pill">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> AI-Powered Disaster Decision Support Platform
+          </div>
+
+          <h1 class="hero-title">
+            ReBuild <span class="gradient-text">AI</span>
+          </h1>
+          <p class="hero-subtitle">
+            Rapid Disaster Damage Assessment & Intelligent Recovery Planning System. Harnessing Google Gemini Multimodal AI to empower emergency authorities with instantaneous resource dispatch recommendations.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#report" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-camera"></i> Report Disaster Damage Now
+            </a>
+            <a href="#dashboard" class="btn btn-secondary btn-lg">
+              <i class="fa-solid fa-shield-halved"></i> Open Authority Control Center
+            </a>
+          </div>
+
+          <!-- Synchronized Live Statistics Cards -->
+          <div class="stats-grid">
+            <div class="glass-card stat-card">
+              <div class="stat-number" id="homeStatTotal">0</div>
+              <div class="stat-label">Total Reports</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" id="homeStatHighPriority" style="color: #ef4444;">0</div>
+              <div class="stat-label">High Priority Cases</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" id="homeStatAccuracy" style="color: #10b981;">96%</div>
+              <div class="stat-label">AI Accuracy</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" id="homeStatResponseTime">18m</div>
+              <div class="stat-label">Average Response Time</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" id="homeStatResources" style="color: var(--accent-purple);">0</div>
+              <div class="stat-label">Resources Deployed</div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-number" id="homeStatTeamsActive" style="color: var(--accent-blue);">0</div>
+              <div class="stat-label">Emergency Teams Active</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-Step Interactive Workflow Visualization -->
+        <div class="section-header">
+          <h2 class="section-title">How ReBuild AI Operates</h2>
+          <p class="section-subtitle">A seamless 4-step intelligence pipeline bridging citizen ground reports with official emergency response dispatch.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="glass-card workflow-card">
+            <div class="step-number">1</div>
+            <h3>Citizen Ground Report</h3>
+            <p>Citizens & volunteers snap disaster photos with location metadata and description.</p>
+          </div>
+          <div class="glass-card workflow-card">
+            <div class="step-number">2</div>
+            <h3>Gemini AI Multimodal Analysis</h3>
+            <p>Gemini AI evaluates structural damage, severity index, priority rating, and hazard risk.</p>
+          </div>
+          <div class="glass-card workflow-card">
+            <div class="step-number">3</div>
+            <h3>Resource Allocation Matrix</h3>
+            <p>Calculates required personnel, machinery (JCBs, pumps), vehicles, and tactical priority.</p>
+          </div>
+          <div class="glass-card workflow-card">
+            <div class="step-number">4</div>
+            <h3>Rapid Dispatch & Recovery</h3>
+            <p>Authorities approve AI recommendations, dispatching NDRF/SDRF teams instantly.</p>
+          </div>
+        </div>
+
+        <!-- Core Innovations & Feature Cards -->
+        <div class="section-header">
+          <h2 class="section-title">Built for National Disaster Resilience/h2>
+          <p class="section-subtitle">Designed to eliminate inspection bottlenecks during floods, landslides, cyclones, and infrastructure collapses.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+            <h3>Multimodal Damage Recognition</h3>
+            <p>Understands complex visual damage across road washouts, electrical grid collapses, structural wall cracks, and flooded medical facilities.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+            <h3>Resource Dispatch Intelligence</h3>
+            <p>Our core innovation: Automatically suggests exact responder headcount, heavy earthmovers, ambulances, and dewatering pumps required.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+            <h3>District Risk Analytics</h3>
+            <p>Real-time district heatmaps and trend analysis charts enabling disaster officers to allocate limited municipal assets effectively.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 2: CITIZEN REPORT PAGE (#report)
+           ------------------------------------------------------------------ -->
+      <section id="view-report" class="page-view">
+        <div class="report-container">
+          <div class="section-header">
+            <h2 class="section-title">Submit Disaster Damage Report</h2>
+            <p class="section-subtitle">Upload a ground photograph of the disaster site. Gemini AI will immediately analyze structural damage and calculate emergency dispatch requirements.</p>
+          </div>
+
+          <div class="glass-card">
+            <form id="formCitizenReport">
+
+              <!-- Image Dropzone & Camera Launcher -->
+              <div class="form-group">
+                <label class="form-label">Disaster Photo (Drag & Drop or Camera Capture)</label>
+                
+                <div id="reportDropzone" class="dropzone">
+                  <div class="dropzone-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                  <div class="dropzone-text">
+                    <h4>Drag & Drop disaster photo here or click to browse</h4>
+                    <p>Supports PNG, JPG, WEBP formats up to 15MB</p>
+                  </div>
+                  <input type="file" id="reportFileInput" accept="image/*" style="display: none;" />
+                </div>
+
+                <div id="imagePreviewWrapper" class="image-preview-wrapper" style="display: none;">
+                  <img id="imagePreviewImg" src="" alt="Disaster Preview" />
+                  <div class="image-preview-actions">
+                    <button type="button" id="btnCameraUpload" class="btn btn-secondary btn-sm"><i class="fa-solid fa-camera"></i> Camera Capture</button>
+                    <button type="button" id="btnRemoveImage" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i> Remove Image</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Location & Category Selectors -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reportDisasterType" class="form-label">Disaster Category <span style="color: #ef4444;">*</span></label>
+                  <select id="reportDisasterType" class="form-control" required>
+                    <option value="Flood" selected>Flood / Submerged Area</option>
+                    <option value="Cyclone">Cyclone / Wind Storm</option>
+                    <option value="Earthquake">Earthquake / Structural Crack</option>
+                    <option value="Landslide">Landslide / Mudslide</option>
+                    <option value="Road Damage">Road Damage / Cave-in</option>
+                    <option value="Bridge Collapse">Bridge Collapse / Failure</option>
+                    <option value="Building Collapse">Building Collapse / Trapped Rubble</option>
+                    <option value="Hospital Damage">Hospital / Health Facility Damage</option>
+                    <option value="Electric Pole">Electric Pole / Transformer Fall</option>
+                    <option value="School Damage">School / Community Center Damage</option>
+                    <option value="Fire">Fire Hazard / Industrial Explosion</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="reportDistrict" class="form-label">District <span style="color: #ef4444;">*</span></label>
+                  <select id="reportDistrict" class="form-control" required>
+                    <option value="Wayanad" selected>Wayanad (Kerala)</option>
+                    <option value="Chamoli">Chamoli (Uttarakhand)</option>
+                    <option value="Visakhapatnam">Visakhapatnam (Andhra Pradesh)</option>
+                    <option value="Cachar">Cachar (Assam)</option>
+                    <option value="Morbi">Morbi (Gujarat)</option>
+                    <option value="Shimla">Shimla (Himachal Pradesh)</option>
+                    <option value="Chennai">Chennai (Tamil Nadu)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="reportState" class="form-label">State</label>
+                  <input type="text" id="reportState" class="form-control" value="Kerala" placeholder="e.g. Kerala, Assam, Uttarakhand" />
+                </div>
+                <div class="form-group">
+                  <label for="reportLocation" class="form-label">Specific Landmark / Location Address</label>
+                  <input type="text" id="reportLocation" class="form-control" placeholder="e.g. Meppadi Ward 4, Near Primary Health Center" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="reportDescription" class="form-label">Ground Situation Description <span style="color: #ef4444;">*</span></label>
+                <textarea id="reportDescription" class="form-control" rows="4" placeholder="Describe the damage clearly (e.g. Main road submerged in 4ft water, bridge pillar cracked, trapped vehicles...)" required>Flash flooding has submerged main access road near the bridge. River overflowed into residential area. High water current posing danger to nearby houses.</textarea>
+              </div>
+
+              <button type="submit" id="btnSubmitReportForm" class="btn btn-primary btn-lg" style="width: 100%;">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Run Gemini AI Vision Analysis & Submit Report
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 3: AI ANALYSIS RESULT PAGE (#analysis)
+           ------------------------------------------------------------------ -->
+      <section id="view-analysis" class="page-view">
+        <div id="analysisResultContainer">
+          <!-- Dynamically populated by analysisView.js -->
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 4: AUTHORITY DASHBOARD (#dashboard)
+           ------------------------------------------------------------------ -->
+      <section id="view-dashboard" class="page-view">
+        <div class="section-header" style="text-align: left; margin-bottom: 1.5rem;">
+          <h2 class="section-title">Disaster Authority Control Portal</h2>
+          <p class="section-subtitle" style="margin: 0;">Real-time incident management, resource dispatch tracking, and emergency priority queuing.</p>
+        </div>
+
+        <div class="dashboard-layout">
+          <!-- Dashboard Left Sidebar -->
+          <aside class="dashboard-sidebar">
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem;">Navigation</h4>
+            <ul class="sidebar-menu">
+              <li class="sidebar-item active"><a href="#dashboard"><i class="fa-solid fa-list-check"></i> Active Incidents</a></li>
+              <li class="sidebar-item"><a href="#analytics"><i class="fa-solid fa-chart-pie"></i> Risk Analytics</a></li>
+              <li class="sidebar-item"><a href="#contact"><i class="fa-solid fa-phone-volume"></i> Emergency Directory</a></li>
+              <li class="sidebar-item"><a href="#settings"><i class="fa-solid fa-sliders"></i> System Config</a></li>
+            </ul>
+
+            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.25rem 0;" />
+
+            <h4 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem;">Smart Live Metrics</h4>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.875rem;">
+              <div>Total Reports: <strong id="kpiTotal" style="color: var(--accent-cyan);">0</strong></div>
+              <div>High Priority Cases: <strong id="kpiCritical" style="color: #ef4444;">0</strong></div>
+              <div>AI Accuracy: <strong id="kpiAiAccuracy" style="color: #10b981;">96%</strong></div>
+              <div>Teams Active: <strong id="kpiActiveTeams" style="color: #3b82f6;">0</strong></div>
+              <div>Resources Deployed: <strong id="kpiResourcesDeployed" style="color: var(--accent-purple);">0</strong></div>
+            </div>
+          </aside>
+
+          <!-- Dashboard Main Panel -->
+          <main>
+            <!-- Filtering & Search Toolbar -->
+            <div class="filter-bar">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="dashboardSearchInput" class="form-control" placeholder="Search by ID, District, Disaster Type, Keyword..." />
+              </div>
+
+              <div class="filter-pills">
+                <button class="filter-pill active" data-filter="All">All Reports</button>
+                <button class="filter-pill" data-filter="Critical">Critical</button>
+                <button class="filter-pill" data-filter="High">High</button>
+                <button class="filter-pill" data-filter="In Progress">In Progress</button>
+                <button class="filter-pill" data-filter="Resolved">Resolved</button>
+              </div>
+            </div>
+
+            <!-- Incident Cards Grid Container -->
+            <div id="dashboardIncidentsContainer" class="incident-grid">
+              <!-- Dynamically populated by dashboardView.js -->
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 5: INCIDENT DETAILS PAGE (#incident-details)
+           ------------------------------------------------------------------ -->
+      <section id="view-incident-details" class="page-view">
+        <div id="incidentDetailsContainer">
+          <!-- Dynamically populated by incidentView.js -->
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 6: ANALYTICS DASHBOARD (#analytics)
+           ------------------------------------------------------------------ -->
+      <section id="view-analytics" class="page-view">
+        <div class="section-header">
+          <h2 class="section-title">Disaster Impact & Response Analytics</h2>
+          <p class="section-subtitle">Aggregated AI metrics, priority distributions, and district vulnerability indices.</p>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="stats-grid" style="margin-bottom: 2.5rem;">
+          <div class="glass-card stat-card">
+            <div class="stat-number" id="analyticsTotalIncidents">0</div>
+            <div class="stat-label">Total Reported Incidents</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-number" id="analyticsAvgResponseTime">18m</div>
+            <div class="stat-label">Average Response Time</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-number" id="analyticsTeamsActive">14</div>
+            <div class="stat-label">Active NDRF/SDRF Units</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-number" id="analyticsResourcesDeployed">145</div>
+            <div class="stat-label">Responders & Heavy Assets Deployed</div>
+          </div>
+        </div>
+
+        <!-- Chart Grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2.5rem;">
+          <div class="glass-card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-chart-pie" style="color: var(--accent-cyan);"></i> Priority & Severity Breakdown</h3>
+            <div style="height: 280px; position: relative;">
+              <canvas id="chartSeverity"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-chart-simple" style="color: var(--accent-blue);"></i> Disaster Category Breakdown</h3>
+            <div style="height: 280px; position: relative;">
+              <canvas id="chartDisasterType"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trend Line Chart -->
+        <div class="glass-card" style="margin-bottom: 2.5rem;">
+          <h3 style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-chart-line" style="color: #10b981;"></i> 24-Hour Incident & Resolution Timeline</h3>
+          <div style="height: 300px; position: relative;">
+            <canvas id="chartTrend"></canvas>
+          </div>
+        </div>
+
+        <!-- District Risk Table -->
+        <div class="glass-card">
+          <h3 style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fa-solid fa-map-location-dot" style="color: var(--accent-purple);"></i> District Hotspot Matrix</h3>
+          <table class="res-matrix-table">
+            <thead>
+              <tr>
+                <th>District Region</th>
+                <th>Active Incidents</th>
+                <th>Risk Priority Index</th>
+              </tr>
+            </thead>
+            <tbody id="analyticsDistrictTable">
+              <!-- Populated by analyticsView.js -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 7: ABOUT PAGE (#about)
+           ------------------------------------------------------------------ -->
+      <section id="view-about" class="page-view">
+        <div class="section-header">
+          <h2 class="section-title">About ReBuild AI</h2>
+          <p class="section-subtitle">Building AI-powered resilience for national disaster management authorities.</p>
+        </div>
+
+        <div style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem;">
+          <div class="glass-card">
+            <h3 style="font-size: 1.3rem; color: var(--accent-cyan); margin-bottom: 1rem;">
+              <i class="fa-solid fa-bullseye"></i> Problem & Mission
+            </h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+              During major natural disasters such as floods, landslides, cyclones, and structural collapses, authorities receive thousands of citizen reports. Officers traditionally spend critical hours manually reviewing photographs and descriptions to decide where to send rescue teams. ReBuild AI eliminates this bottleneck by serving as an <strong>AI Decision Support Platform</strong> that processes damage images instantly with Google Gemini Multimodal AI.
+            </p>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.3rem; color: var(--accent-blue); margin-bottom: 1rem;">
+              <i class="fa-solid fa-diagram-project"></i> System Architecture & Gemini Integration
+            </h3>
+            <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
+              ReBuild AI utilizes the <code>gemini-1.5-flash</code> model to evaluate both visual features and text descriptions in a unified multimodal prompt.
+            </p>
+            <div style="background: var(--bg-input); padding: 1.25rem; border-radius: var(--radius-md); font-family: monospace; font-size: 0.85rem; color: var(--accent-cyan);">
+              [Citizen Image + Text] ➔ [Express.js Backend] ➔ [Gemini 1.5 Flash Engine] ➔ [Structured JSON Output] ➔ [Authority Resource Dispatch Dashboard]
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size: 1.3rem; color: #10b981; margin-bottom: 1rem;">
+              <i class="fa-solid fa-landmark"></i> Alignment with NDMA Guidelines
+            </h3>
+            <p style="color: var(--text-secondary); line-height: 1.8;">
+              Aligned with National Disaster Management Authority (NDMA) frameworks for Disaster Risk Reduction (DRR), encouraging data-driven resource dispatch (NDRF, SDRF, BRO, Fire Services) during golden hour emergency response.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 8: CONTACT & SOS PAGE (#contact)
+           ------------------------------------------------------------------ -->
+      <section id="view-contact" class="page-view">
+        <div class="section-header">
+          <h2 class="section-title">Emergency Contact & SOS Directory</h2>
+          <p class="section-subtitle">Direct hotline numbers for NDRF Command, State Operations Centers, and District Control Rooms.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; max-width: 1000px; margin: 0 auto;">
+          <!-- Emergency Directory List -->
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="glass-card" style="border-left: 4px solid #ef4444;">
+              <h4 style="font-size: 1rem; color: #fca5a5;"><i class="fa-solid fa-phone-volume"></i> NDRF National Control Room</h4>
+              <p style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">+91-11-24363260 / 1078</p>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">24x7 National Rescue Headquarters</span>
+            </div>
+
+            <div class="glass-card" style="border-left: 4px solid var(--accent-cyan);">
+              <h4 style="font-size: 1rem; color: var(--accent-cyan);"><i class="fa-solid fa-hospital"></i> State Emergency Operation Center</h4>
+              <p style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">1070 (Toll Free)</p>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">State Relief & Medical Emergency Dispatch</span>
+            </div>
+
+            <div class="glass-card" style="border-left: 4px solid var(--accent-purple);">
+              <h4 style="font-size: 1rem; color: #c4b5fd;"><i class="fa-solid fa-fire-extinguisher"></i> Fire & Rescue Services</h4>
+              <p style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: 0.25rem;">101 / 112</p>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Unified Emergency Service</span>
+            </div>
+          </div>
+
+          <!-- Helpdesk Form -->
+          <div class="glass-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem;">Send Inquiry to District Disaster Cell</h3>
+            <form id="formContactHelpdesk">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-control" placeholder="e.g. Officer V. Sharma" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Official Email / Phone</label>
+                <input type="text" class="form-control" placeholder="e.g. officer@disaster.gov.in" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Message / Inquiry</label>
+                <textarea class="form-control" rows="4" placeholder="Enter operational message or inquiry..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fa-solid fa-paper-plane"></i> Send Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 9: LOGIN PAGE (#login)
+           ------------------------------------------------------------------ -->
+      <section id="view-login" class="page-view">
+        <div style="max-width: 480px; margin: 2rem auto;">
+          <div class="glass-card text-center" style="padding: 2.5rem 2rem;">
+            <div class="brand-icon" style="margin: 0 auto 1.25rem; width: 50px; height: 50px; font-size: 1.6rem;">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem;">ReBuild AI Auth Portal</h2>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Select user role to access appropriate control modules.</p>
+
+            <form id="formLoginPortal">
+              <div class="form-group" style="text-align: left;">
+                <label class="form-label">Select Access Role</label>
+                <select id="loginRoleSelect" class="form-control">
+                  <option value="Disaster Officer" selected>District Disaster Management Officer</option>
+                  <option value="Citizen">Citizen / Ground Volunteer</option>
+                  <option value="NGO Lead">NGO / Field Rescue Unit</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="text-align: left;">
+                <label class="form-label">Official ID / Email</label>
+                <input type="email" id="loginEmailInput" class="form-control" value="officer.sharma@disaster.gov.in" required />
+              </div>
+
+              <div class="form-group" style="text-align: left;">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" value="••••••••••••" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 1.5rem;">
+                <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
+              </button>
+            </form>
+
+            <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;" />
+
+            <div style="text-align: left;">
+              <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 0.75rem;">Hackathon Demo Quick Login</span>
+              <div style="display: flex; gap: 0.75rem;">
+                <button type="button" id="btnDemoLoginOfficer" class="btn btn-secondary btn-sm" style="flex: 1;">
+                  <i class="fa-solid fa-user-gear"></i> Demo Officer
+                </button>
+                <button type="button" id="btnDemoLoginCitizen" class="btn btn-secondary btn-sm" style="flex: 1;">
+                  <i class="fa-solid fa-user"></i> Demo Citizen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------------------------------------------------------------
+           PAGE 10: SETTINGS PAGE (#settings)
+           ------------------------------------------------------------------ -->
+      <section id="view-settings" class="page-view">
+        <div class="section-header">
+          <h2 class="section-title">System Settings & AI Configuration</h2>
+          <p class="section-subtitle">Configure Google Gemini API keys, district preferences, and AI diagnostics.</p>
+        </div>
+
+        <div style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem;">
+          <!-- Gemini API Key Tester Box -->
+          <div class="glass-card" style="border-color: var(--border-glow);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+              <h3 style="font-size: 1.2rem; color: var(--accent-cyan);"><i class="fa-solid fa-key"></i> Google Gemini Vision API Connection</h3>
+              <span id="keyStatusBadge" class="badge status-assigned"><i class="fa-solid fa-circle-check"></i> System Active</span>
+            </div>
+
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+              Enter your custom Google Gemini API Key below to test live multimodal vision inference (or leave empty to run the built-in dynamic intelligence model).
+            </p>
+
+            <div class="form-group">
+              <label for="inputGeminiApiKey" class="form-label">Gemini API Key</label>
+              <input type="password" id="inputGeminiApiKey" class="form-control" placeholder="AIzaSy..." />
+            </div>
+
+            <button type="button" id="btnTestGeminiKey" class="btn btn-primary">
+              <i class="fa-solid fa-vial"></i> Test & Save Key
+            </button>
+          </div>
+
+          <!-- Region & Preferences -->
+          <div class="glass-card">
+            <h3 style="font-size: 1.15rem; margin-bottom: 1rem;"><i class="fa-solid fa-sliders"></i> System Preferences</h3>
+            
+            <div class="form-group">
+              <label class="form-label">Default District Region</label>
+              <select class="form-control">
+                <option value="Wayanad" selected>Wayanad (Kerala)</option>
+                <option value="Chamoli">Chamoli (Uttarakhand)</option>
+                <option value="Visakhapatnam">Visakhapatnam (Andhra Pradesh)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Critical Alert Notification Sound</label>
+              <select class="form-control">
+                <option selected>High Pitch Emergency Siren</option>
+                <option>Subtle Pulse Tone</option>
+                <option>Mute</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ====================================================================
+         FOOTER
+         ==================================================================== -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#landing" class="brand-logo">
+            <div class="brand-icon"><i class="fa-solid fa-shield-cat"></i></div>
+            <div class="brand-title">ReBuild <span>AI</span></div>
+          </a>
+          <p>AI-Powered Disaster Damage Assessment & Recovery Planning System. Built for National-Level Hackathons.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#landing">Home</a></li>
+            <li><a href="#report">Report Damage</a></li>
+            <li><a href="#dashboard">Authority Dashboard</a></li>
+            <li><a href="#analytics">Analytics</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Information</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About ReBuild AI</a></li>
+            <li><a href="#contact">Emergency Contacts</a></li>
+            <li><a href="#login">Auth Portal</a></li>
+            <li><a href="#settings">Settings</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Emergency Helpline</h4>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">NDRF Command: 1078</p>
+          <p style="color: var(--text-secondary); font-size: 0.85rem;">State EOC: 1070</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 ReBuild AI Platform. Developed for National Disaster Hackathon.</div>
+        <div>Powered by Google Gemini 1.5 Flash Vision AI</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ====================================================================
+       AI LOADING OVERLAY SCREEN
+       ==================================================================== -->
+  <div id="aiLoadingOverlay" class="ai-loading-overlay">
+    <div class="ai-spinner-box">
+      <div class="ai-spinner-ring"></div>
+      <div class="ai-spinner-icon"><i class="fa-solid fa-microchip"></i></div>
+    </div>
+
+    <div class="ai-loading-status">
+      <h3>Scanning Image & Analyzing Ground Context...</h3>
+      <p style="color: var(--text-secondary); font-size: 0.95rem;">Gemini Vision AI is evaluating structural damage and calculating resource requirements.</p>
+
+      <ul class="ai-step-list">
+        <li id="step1" class="ai-step-item"><i class="fa-regular fa-circle"></i> Scanning Image...</li>
+        <li id="step2" class="ai-step-item"><i class="fa-regular fa-circle"></i> Detecting Disaster...</li>
+        <li id="step3" class="ai-step-item"><i class="fa-regular fa-circle"></i> Estimating Damage...</li>
+        <li id="step4" class="ai-step-item"><i class="fa-regular fa-circle"></i> Allocating Resources...</li>
+        <li id="step5" class="ai-step-item"><i class="fa-regular fa-circle"></i> Generating Safety Advice...</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       QUICK ASSIGN TEAM & STATUS MODAL
+       ==================================================================== -->
+  <div id="modalAssignTeam" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size: 1.25rem;"><i class="fa-solid fa-user-gear" style="color: var(--accent-cyan);"></i> Assign Team & Update Status</h3>
+        <button type="button" id="btnCloseAssignModal" class="modal-close">&times;</button>
+      </div>
+
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">
+        Updating Incident <strong id="modalIncidentIdText" style="color: var(--accent-cyan);">#INC-2026-0000</strong>
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Assign Emergency Response Team</label>
+        <select id="selectAssignTeam" class="form-control">
+          <option value="NDRF Battalion 4">NDRF Battalion 4 (Urban Search & Rescue)</option>
+          <option value="SDRF Rapid Unit">SDRF Rapid Response Unit</option>
+          <option value="Roads & Buildings Department">Roads & Buildings Department</option>
+          <option value="BRO Heavy Clearing">Border Roads Organisation (BRO)</option>
+          <option value="APEPDCL Power Cell">State Electricity Board Power Cell</option>
+          <option value="Fire & Rescue Service">Fire & Rescue Services</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Update Incident Lifecycle Status</label>
+        <select id="selectUpdateStatus" class="form-control">
+          <option value="Pending">Pending</option>
+          <option value="Assigned">Assigned</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Add Officer Note (Optional)</label>
+        <input type="text" id="inputOfficerNoteModal" class="form-control" placeholder="e.g. Dispatched 2 JCB earthmovers from base station." />
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+        <button type="button" id="btnSaveAssignment" class="btn btn-primary">
+          <i class="fa-solid fa-floppy-disk"></i> Save & Dispatch
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       SOS EMERGENCY MODAL
+       ==================================================================== -->
+  <div id="modalSOS" class="modal-backdrop">
+    <div class="modal-card" style="border-color: #ef4444;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.25rem; color: #ef4444;"><i class="fa-solid fa-triangle-exclamation"></i> Emergency SOS Alert Broadcast</h3>
+        <button type="button" id="btnCloseSOS" class="modal-close">&times;</button>
+      </div>
+
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;">
+        Triggering an SOS Alert broadcasts an immediate high-priority beacon to all nearby NDRF/SDRF commanders and District Magistrates.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label">Emergency Category</label>
+        <select class="form-control">
+          <option>Imminent Structural Collapse with Trapped Victims</option>
+          <option>Rapid River Flash Flood Surging Into Settlement</option>
+          <option>High-Voltage Wire Exposure Near Flood Water</option>
+        </select>
+      </div>
+
+      <button type="button" onclick="App.showToast('SOS Broadcast Transmitted to Emergency Services!', 'success'); document.getElementById('modalSOS').classList.remove('active');" class="btn btn-danger btn-lg" style="width: 100%;">
+        <i class="fa-solid fa-tower-cell"></i> Transmit High-Priority SOS Broadcast
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Application Client Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views/landingView.js"></script>
+  <script src="js/views/reportView.js"></script>
+  <script src="js/views/analysisView.js"></script>
+  <script src="js/views/dashboardView.js"></script>
+  <script src="js/views/incidentView.js"></script>
+  <script src="js/views/analyticsView.js"></script>
+  <script src="js/views/aboutView.js"></script>
+  <script src="js/views/contactView.js"></script>
+  <script src="js/views/loginView.js"></script>
+  <script src="js/views/settingsView.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
